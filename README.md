@@ -1,0 +1,35 @@
+# Clone TabNews
+
+O projeto está em desenvolvimento. A página inicial exibe o total de publicações do TabNews e oferece um link para o site oficial.
+
+## Como rodar localmente
+
+Você precisa de Node.js 20.9.0 ou superior e npm. Na raiz do repositório, instale as dependências e inicie o servidor de desenvolvimento:
+
+```sh
+npm ci
+npm run dev
+```
+
+Abra <http://localhost:3000>.
+
+## Scripts
+
+| Comando                | Descrição                                   |
+| ---------------------- | ------------------------------------------- |
+| `npm run dev`          | Inicia o servidor de desenvolvimento.       |
+| `npm run build`        | Gera o build de produção.                   |
+| `npm start`            | Inicia o servidor de produção após o build. |
+| `npm run lint`         | Verifica o código com ESLint.               |
+| `npm run format`       | Formata os arquivos com Prettier.           |
+| `npm run format:check` | Verifica a formatação com Prettier.         |
+
+## Estrutura do projeto
+
+O projeto usa Next.js com App Router, React, JavaScript e CSS.
+
+- `app/page.js` implementa a página inicial e consulta o total de publicações no servidor.
+- `app/celebration.js` exibe a animação de confetes no navegador e respeita a preferência por movimento reduzido.
+- `app/layout.js` define o idioma e os metadados da aplicação e carrega `app/globals.css`.
+
+O contador usa o cabeçalho `x-pagination-total-rows` da API pública do TabNews. A consulta tem revalidação configurada para 60 segundos e um limite de 8 segundos por tentativa. Se o total estiver indisponível, a página exibe uma mensagem no lugar do contador.
