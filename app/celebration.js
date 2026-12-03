@@ -18,10 +18,14 @@ export default function Celebration() {
     function updateViewport() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        setViewport(preference.matches ? null : {
-          width: window.innerWidth,
-          height: window.innerHeight,
-        });
+        setViewport(
+          preference.matches
+            ? null
+            : {
+                width: window.innerWidth,
+                height: window.innerHeight,
+              },
+        );
       });
     }
     updateViewport();

@@ -1,5 +1,9 @@
-* { box-sizing: border-box; }
-html { color-scheme: dark; }
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: dark;
+}
 body {
   margin: 0;
   min-height: 100vh;
@@ -10,28 +14,41 @@ body {
   color: #f5f2e9;
   font-family: Arial, Helvetica, sans-serif;
 }
-body::before, body::after {
-  content: '';
+body::before,
+body::after {
+  content: "";
   position: fixed;
   left: 0;
   right: 0;
   height: 18px;
-  background: repeating-linear-gradient(135deg, #f5be32 0 22px, #222320 22px 44px);
+  background: repeating-linear-gradient(
+    135deg,
+    #f5be32 0 22px,
+    #222320 22px 44px
+  );
 }
-body::before { top: 0; }
-body::after { bottom: 0; }
+body::before {
+  top: 0;
+}
+body::after {
+  bottom: 0;
+}
 main {
   width: min(100% - 3rem, 900px);
   padding: 5rem 0;
   text-align: center;
 }
-.cone { width: 100px; height: 112px; margin-bottom: 2rem; }
+.cone {
+  width: 100px;
+  height: 112px;
+  margin-bottom: 2rem;
+}
 .label {
   margin: 0 0 1.5rem;
   color: #f5be32;
-  font-size: .75rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: .25em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
 }
 h1 {
@@ -39,11 +56,19 @@ h1 {
   font-size: clamp(2.7rem, 8vw, 5.8rem);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -.045em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
-h1 span { display: block; color: #f5be32; }
-.line { width: 48px; height: 4px; margin: 2.5rem auto 0; background: #f5be32; }
+h1 span {
+  display: block;
+  color: #f5be32;
+}
+.line {
+  width: 48px;
+  height: 4px;
+  margin: 2.5rem auto 0;
+  background: #f5be32;
+}
 
 .description {
   max-width: 640px;
@@ -53,16 +78,29 @@ h1 span { display: block; color: #f5be32; }
   color: #d1d2ca;
   text-wrap: pretty;
 }
-.content-count { min-height: 2.4rem; margin: 0 0 1.5rem; line-height: 1.6; }
-.content-count strong { color: #f5be32; font-size: 1.5rem; }
+.content-count {
+  min-height: 2.4rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+}
+.content-count strong {
+  color: #f5be32;
+  font-size: 1.5rem;
+}
 .official-link {
   display: inline-block;
-  padding: .85rem 1.25rem;
+  padding: 0.85rem 1.25rem;
   border: 1px solid #f5be32;
   border-radius: 6px;
   color: #f5be32;
   font-weight: 700;
   text-decoration: none;
 }
-.official-link:hover { background: #f5be32; color: #222320; }
-.official-link:focus-visible { outline: 3px solid #f5f2e9; outline-offset: 5px; }
+.official-link:hover {
+  background: #f5be32;
+  color: #222320;
+}
+.official-link:focus-visible {
+  outline: 3px solid #f5f2e9;
+  outline-offset: 5px;
+}
