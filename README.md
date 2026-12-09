@@ -15,14 +15,15 @@ Abra <http://localhost:3000>.
 
 ## Scripts
 
-| Comando                | Descrição                                   |
-| ---------------------- | ------------------------------------------- |
-| `npm run dev`          | Inicia o servidor de desenvolvimento.       |
-| `npm run build`        | Gera o build de produção.                   |
-| `npm start`            | Inicia o servidor de produção após o build. |
-| `npm run lint`         | Verifica o código com ESLint.               |
-| `npm run format`       | Formata os arquivos com Prettier.           |
-| `npm run format:check` | Verifica a formatação com Prettier.         |
+| Comando                | Descrição                                                          |
+| ---------------------- | ------------------------------------------------------------------ |
+| `npm run dev`          | Inicia o servidor de desenvolvimento.                              |
+| `npm run build`        | Gera o build de produção.                                          |
+| `npm start`            | Inicia o servidor de produção após o build.                        |
+| `npm test`             | Gera o build, testa as rotas HTTP com Vitest e encerra o servidor. |
+| `npm run lint`         | Verifica o código com ESLint.                                      |
+| `npm run format`       | Formata os arquivos com Prettier.                                  |
+| `npm run format:check` | Verifica a formatação com Prettier.                                |
 
 ## Estrutura do projeto
 
