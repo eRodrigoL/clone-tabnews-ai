@@ -50,7 +50,7 @@ export default function Home() {
       </svg>
       <p className="label">Clone TabNews</p>
       <h1>
-        Em <span>manutenção</span>
+        Em <span>construção</span>
       </h1>
       <p className="description">
         mas estamos neste exato momento reconstruindo o TabNews, um lugar na
