@@ -10,6 +10,11 @@ function request(path) {
   });
 }
 
+test("consulta a rota de status", async () => {
+  const response = await request("/api/v1/status");
+  await response.body?.cancel();
+}, 25000);
+
 test("a home retorna 200 e exibe a mensagem de construção", async () => {
   const response = await request("/");
   const html = await response.text();

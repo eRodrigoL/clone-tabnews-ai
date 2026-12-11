@@ -24,7 +24,7 @@ export async function GET() {
     }
     const { rows } = await pool.query(`
       SELECT
-        current_setting('server_version') AS version,
+        '0.0' AS version,
         current_setting('max_connections')::integer AS max_connections,
         count(*)::integer AS opened_connections
       FROM pg_stat_activity
