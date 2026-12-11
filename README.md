@@ -13,6 +13,8 @@ npm run dev
 
 Abra <http://localhost:3000>.
 
+Para usar `/api/v1/status` e executar os testes de ponta a ponta, inicie o PostgreSQL com `docker compose up -d --wait postgres`. Configure `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` e a `DATABASE_URL` correspondente em `.env.development` antes de iniciar o contêiner. O teste também aceita `DATABASE_URL` no ambiente.
+
 ## Scripts
 
 | Comando                | Descrição                                                          |

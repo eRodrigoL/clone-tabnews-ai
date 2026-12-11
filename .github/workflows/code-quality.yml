@@ -52,6 +52,20 @@ jobs:
   vitest:
     name: Vitest - Production HTTP tests
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: tabnews
+          POSTGRES_PASSWORD: tabnews_test
+          POSTGRES_DB: tabnews
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U tabnews -d tabnews"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -68,3 +82,5 @@ jobs:
 
       - name: Run Vitest
         run: npm test
+        env:
+          DATABASE_URL: postgresql://tabnews:tabnews_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/tabnews

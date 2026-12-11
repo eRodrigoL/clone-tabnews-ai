@@ -1,9 +1,19 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import { loadEnv } from "vite";
 
 const require = createRequire(import.meta.url);
 
 export default async function setup({ provide }) {
+  const { DATABASE_URL } = loadEnv(
+    "development",
+    process.cwd(),
+    "DATABASE_URL",
+  );
+  if (!DATABASE_URL) {
+    throw new Error("Configure DATABASE_URL para os testes de ponta a ponta.");
+  }
+
   const server = spawn(
     process.execPath,
     [
@@ -15,7 +25,7 @@ export default async function setup({ provide }) {
       "0",
     ],
     {
-      env: { ...process.env, NODE_ENV: "production" },
+      env: { ...process.env, NODE_ENV: "production", DATABASE_URL },
       stdio: ["ignore", "pipe", "inherit"],
     },
   );
@@ -57,6 +67,7 @@ export default async function setup({ provide }) {
       });
     });
     provide("origin", origin);
+    provide("databaseUrl", DATABASE_URL);
     return stopServer;
   } catch (error) {
     await stopServer();
