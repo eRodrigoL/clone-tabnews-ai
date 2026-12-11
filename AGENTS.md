@@ -17,3 +17,8 @@ Consulte o `package.json` para as versões das dependências, o requisito de Nod
 - `npm run lint`: verifica o código com ESLint.
 - `npm run format`: formata os arquivos com Prettier.
 - `npm run format:check`: verifica a formatação com Prettier.
+- `npm test`: gera o build e executa os testes de ponta a ponta.
+
+## Testes de rotas
+
+Toda rota deve ter um teste de ponta a ponta (e2e) que faça uma requisição HTTP ao servidor Next.js em execução. A suíte deve usar uma instância real do PostgreSQL e verificar no banco os dados retornados pelas rotas que o consultam, sem mocks do servidor ou do banco.
