@@ -1,9 +1,18 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import { loadEnv } from "vite";
+import { databaseConfig } from "../app/api/v1/status/database-config.mjs";
 
 const require = createRequire(import.meta.url);
 
 export default async function setup({ provide }) {
+  const env = {
+    ...process.env,
+    ...loadEnv("development", process.cwd(), ["DATABASE_URL", "POSTGRES_"]),
+    NODE_ENV: "production",
+  };
+  const database = databaseConfig(env);
+
   const server = spawn(
     process.execPath,
     [
@@ -15,7 +24,7 @@ export default async function setup({ provide }) {
       "0",
     ],
     {
-      env: { ...process.env, NODE_ENV: "production" },
+      env,
       stdio: ["ignore", "pipe", "inherit"],
     },
   );
@@ -57,6 +66,7 @@ export default async function setup({ provide }) {
       });
     });
     provide("origin", origin);
+    provide("database", database);
     return stopServer;
   } catch (error) {
     await stopServer();
