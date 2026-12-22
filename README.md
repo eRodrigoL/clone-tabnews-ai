@@ -13,7 +13,9 @@ npm run dev
 
 Abra <http://localhost:3000>.
 
-Para usar `/api/v1/status` e executar os testes de ponta a ponta, inicie o PostgreSQL com `docker compose up -d --wait postgres`. Configure `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` e a `DATABASE_URL` correspondente em `.env.development` antes de iniciar o contêiner. O teste também aceita `DATABASE_URL` no ambiente.
+Para usar `/api/v1/status` e executar os testes de ponta a ponta com o banco local, configure `POSTGRES_USER`, `POSTGRES_PASSWORD` e `POSTGRES_DB` em `.env.development` e inicie o PostgreSQL com `docker compose up -d --wait postgres`. O host e a porta padrão são `127.0.0.1` e `5432`.
+
+A rota e os testes dão prioridade à `DATABASE_URL` quando ela está configurada. Em URLs do Neon sem `sslmode`, a conexão usa `verify-full`.
 
 ## Scripts
 

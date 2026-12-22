@@ -28,7 +28,7 @@ test("uma rota inexistente retorna 404", async () => {
 
 test("a rota de status retorna o horário atual e os dados do PostgreSQL", async () => {
   const client = new pg.Client({
-    connectionString: inject("databaseUrl"),
+    ...inject("database"),
     connectionTimeoutMillis: 5000,
     statement_timeout: 5000,
   });

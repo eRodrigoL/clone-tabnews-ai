@@ -1,4 +1,5 @@
 import pg from "pg";
+import { databaseConfig } from "./database-config.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -8,13 +9,9 @@ export async function GET() {
   const headers = { "Cache-Control": "no-store" };
 
   try {
-    if (!process.env.DATABASE_URL) {
-      throw new Error("DATABASE_URL não configurada.");
-    }
-
     if (!pool) {
       pool = new pg.Pool({
-        connectionString: process.env.DATABASE_URL,
+        ...databaseConfig(process.env),
         connectionTimeoutMillis: 5000,
         statement_timeout: 5000,
       });
