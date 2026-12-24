@@ -4,7 +4,7 @@ O projeto está em desenvolvimento. A página inicial exibe o total de publicaç
 
 ## Como rodar localmente
 
-Você precisa de Node.js 20.9.0 ou superior e npm. Na raiz do repositório, instale as dependências e inicie o servidor de desenvolvimento:
+Você precisa de Node.js 26 e npm. Se usar o nvm, execute `nvm install` na raiz do repositório para instalar e ativar a versão indicada em `.nvmrc`. Na raiz do repositório, instale as dependências e inicie o servidor de desenvolvimento:
 
 ```sh
 npm ci

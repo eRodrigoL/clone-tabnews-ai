@@ -27,7 +27,7 @@
     "react-dom": "^19.2.0"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": "26"
   },
   "devDependencies": {
     "@vitest/eslint-plugin": "^1.6.28",
