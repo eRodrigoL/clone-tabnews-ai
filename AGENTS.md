@@ -2,6 +2,14 @@
 
 Orientações para todos os agentes que trabalham neste repositório.
 
+## GitHub Flow
+
+Siga o GitHub Flow para toda alteração.
+
+1. Atualize a `main` local com a `origin/main` e sempre crie a branch de trabalho a partir dessa `main` atualizada.
+2. Faça os commits na branch de trabalho, publique-a no remoto e abra um pull request para a `main`.
+3. Após o merge, volte para a `main`, atualize-a e apague a branch de trabalho tanto localmente quanto no remoto.
+
 ## Tecnologias
 
 - Next.js com App Router e React.
